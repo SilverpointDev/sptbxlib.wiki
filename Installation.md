@@ -36,3 +36,20 @@ Compile and install the components
 - If you have a previous version of SpTBXLib installed in the IDE remove it from Component->Install Packages, select SpTBXLib from the list and press the Remove button.
 - Open the TB2K design package corresponding to the IDE version (tb2kdsgn_d12), press Compile and then press Install, close the package window (don't save the changes).
 - Open the SpTBXLib design package corresponding to the IDE version (SpTBXLibDsgn_*.dpk), press Compile and then press Install, close the package window (don't save the changes).
+
+### Getting Started
+When the SpTBXLib package is installed a new 'SpTBXLib' tab is created on the Components Palette that holds all the package components.
+The Toolbar Designer also suffers some changes, it has an additional toolbar that contains all the TSpTBXLib toolbar items.
+
+![](https://silverpointdev.github.io/sptbxlib/images/toolbardesigner.png)
+
+All the SpTBXLib components and items are marked with a small green '+' sign.
+
+When creating applications with SpTBXLib package, you should try to use SpTBXLib items instead of Toolbar2000 items if you want to use this added features:
+- Unicode captions
+- Unicode hints
+- Custom item size
+- Anchored items
+- Right aligned items
+- Accel char handling
+- Custom painting events
