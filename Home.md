@@ -127,4 +127,4 @@ Fully customizable PopupMenu component that can be linked to any control to popu
 ### Skin Editor
 With the help of [Silverpoint Skin Editor](http://www.silverpointdevelopment.com/skineditor/index.htm) designers will be able to easily create and change skins of applications based on SpTBXLib.
 
-![](https://silverpointdev.github.io/screenshots/skineditor.png)
+![](https://silverpointdev.github.io/skineditor/images/skineditor.png)
