@@ -3,10 +3,10 @@
 - Jordan Russell's Toolbar 2000  
   http://www.jrsoftware.org
 
-### Installing with Silverpoint MultiInstaller (http://www.silverpointdevelopment.com/multiinstaller/):
+### Installing with Silverpoint MultiInstaller
 - Create a new folder for the installation.
 - Download all the component zips to a folder: SpTBXLib + TB2K
-- Download Silverpoint MultiInstaller and the Setup.Ini, extract them to the folder:
+- Download Silverpoint MultiInstaller (http://www.silverpointdevelopment.com/multiinstaller/) and the Setup.Ini, extract them to the folder:
 
 The installation folder will end up with this files:  
 ```
@@ -16,7 +16,6 @@ C:\MyInstall
        |-  MultiInstaller.exe  
        |-  Setup.ini  
 ```
-
 You are ready to install the component packages, just run MultiInstaller, select the destination folder, and all the components will be unziped, patched, compiled and installed on the Delphi IDE.
 
 
@@ -28,7 +27,7 @@ First you need to apply the TB2K patch:
 - Copy the contents of SpTBXLib\TB2K Patch folder to TB2K\Source folder
 - Run tb2kpatch.bat
 
-Then add the Source directory to the Library Path
+Add the Source directories to the Library Path
 - Add 'TB2K\Source' directory to Tools->Options->Language->Delphi->Library->Library Path
 - Add 'SpTBXLib\Source' directory to Tools->Options->Language->Delphi->Library->Library Path
 
