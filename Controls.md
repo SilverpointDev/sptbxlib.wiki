@@ -1,14 +1,11 @@
 ### TSpTBXDock
-#### Unit
-SpTBXItem
+**Unit**: SpTBXItem
 
-#### Hierarchy
-TTBDock - TSpTBXDock
+**Hierarchy**: TTBDock - TSpTBXDock
 
-#### Description
-TSpTBXDock extends TTBDock with support for custom painting events and item alignment, it adds the following properties and events:
+**Description**: TSpTBXDock extends TTBDock with support for custom painting events and item alignment, it adds the following properties and events:
 
-#### Published
+**Published**
 - OnCanResize (Sender: TObject; var NewWidth, NewHeight: Integer; var Resize: Boolean);  
   Occurs when an attempt is made to resize the control.
 - OnDrawBackground(Sender: TObject; ACanvas: TCanvas; ARect: TRect; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
@@ -55,7 +52,7 @@ TSpTBXDock extends TTBDock with support for custom painting events and item alig
   TSpTBXToolbarDisplayMode = (tbdmSelectiveCaption, tbdmImageOnly, tbdmImageAboveCaption);  
   Determines whether the item's image is to be displayed.
 - OnDrawBackground(Sender: TObject; ACanvas: TCanvas; ARect: TRect; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
-  Occurs when the control needs to be painted, the PaintStage indicates the current stage in the drawing process. DefaultDraw indicates whether the control should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the control after the event handler exits. If DefaultDraw remains set to true, the control continues with the default painting process.
+  Occurs when the control needs to be painted, the PaintStage indicates the current stage in the drawing process. DefaultDraw indicates whether the control should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the control after the event handler exits. If DefaultDraw remains set to true, the control continues with the default painting process.  
   [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
 - OnItemNotification (Sender: TObject; Ancestor: TTBCustomItem; Relayed: Boolean; Action: TTBItemChangedAction; Index: Integer; Item: TTBCustomItem);  
   Occurs when an item on the toolbar is added, deleted, renamed, updated or changed. Action can be one of the following values (tbicInserted, tbicDeleting, tbicSubitemsChanged, tbicSubitemsBeginUpdate, tbicSubitemsEndUpdate, tbicInvalidate, tbicInvalidateAndResize, tbicRecreateItemViewers, tbicNameChanged, tbicSubMenuImagesChanged).
@@ -73,7 +70,240 @@ TSpTBXToolWindow inherits many properties, methods, and events from TTBToolWindo
 
 **Hierarchy**: TSpTBXCustomToolWindow - TSpTBXCustomDockablePanel - TSpTBXDockablePanel
 
-**Description**: TSpTBXDockablePanel is a fully customizable DockablePanel component with toolbar items support, you can add TB2K items. It supports unicode, custom painting events and has skin type selection, it can render skins and WinXP themes (without using a manifest).
-
+**Description**: TSpTBXDockablePanel is a fully customizable DockablePanel component with toolbar items support, you can add TB2K items. It supports unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles.  
 To add/edit/delete items just double-click the component in the form designer to invoke the Item Editor. In addition to TB2K and SpTBXLib built-in items, regular controls may also be placed. Simply drop them on the component the same way you would on any other control.
+
+![](https://silverpointdev.github.io/sptbxlib/images/dockablepanel.png)
+
+**Public**:
+- function Maximize: Boolean;   
+  Maximizes the DockablePanel.
+- function Maximized: Boolean;  
+  Returns True if the DockablePanel is maximized.
+- function Minimize: Boolean;  
+  Minimizes the DockablePanel.
+- function Minimized: Boolean;  
+  Returns True if the DockablePanel is minimized.
+- function Restore: Boolean;  
+  Restores the DockablePanel.
+- function SizeToggle(ToMaximize: Boolean): Boolean;  
+  Minimizes or maximizes the DockablePanel.
+- property CaptionPanelSize: TPoint;  
+  Read only property that specifies the caption panel area size.
+- property EffectiveWidth: Integer;  
+  Determines the width of the DockablePanel.
+- property EffectiveHeight: Integer;  
+  Determines the height of the DockablePanel.
+- property FloatingClientWidth: Integer;  
+  Determines the width of the floating DockablePanel.
+- property FloatingClientHeight: Integer;  
+  Determines the height of the floating DockablePanel.
+- property View: TTBToolbarView;  
+  Access to the TTBView component that the control uses to render the items on the screen.
+
+**Published**:
+- property DefaultDockedSize: Boolean;  
+  When the DockablePanel is being docked on an empty MultiDock it will use the DefaultDockedSize property to set its size. If DefaultDockedSize is 0 it will use the floating size.
+- property FixedDockedSize: Boolean;  
+  Determines if the dockable panel is resizable when docked.
+- property Images: TCustomImageList;  
+  Provides a list of icon images to display for each item in the control.
+- property Items: TTBRootItem;  
+  DockablePanel items.
+- property Options: TSpTBXDockablePanelButtonOptions;  
+  Use the Options property to show/hide the default DockablePanel buttons: Caption, Minimize, Maximize, Close.
+- property ShowCaption: Boolean;  
+  Determines if the caption area is visible when the DockablePanel is floating.
+- property ShowCaptionWhenDocked: Boolean;  
+  Determines if the caption area is visible when the DockablePanel is docked.
+- property ShowVerticalCaption;  
+  This property is used to rotate the caption panel vertically. When the DockablePanel is floating or docked on a vertical MultiDock the caption will be horizontal regardless of the value of ShowVerticalCaption.
+- OnDrawCaptionPanel (Sender: TObject; ACanvas: TCanvas; ARect: TRect; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
+  Occurs when the control needs to be painted, the PaintStage indicates the current stage in the drawing process. DefaultDraw indicates whether the control should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the control after the event handler exits. If DefaultDraw remains set to true, the control continues with the default painting process.  
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+- OnWindowStateChanged (Sender: TObject; AWindowState: TWindowState);  
+  Occurs when the DockablePanel gets minimized, maximized or restored.
+
+### TSpTBXTabSet
+**Unit**: SpTBXTabs
+
+**Hierarchy**: TCustomControl - TSpTBXCompoundItemsControl - TSpTBXCustomTabSet - TSpTBXTabSet
+
+**Description**: TSpTBXTabSet is a fully customizable TabSet component with toolbar items support, you can add TB2K items. It supports unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles.  
+To add/edit/delete items just double-click the component in the form designer to invoke the Item Editor. In addition to TB2K and SpTBXLib built-in items, regular controls may also be placed. Simply drop them on the component the same way you would on any other control.
+To add a tab to the control insert a TSpTBXTabItem.
+
+![](https://silverpointdev.github.io/sptbxlib/images/tabset.png)
+
+**Public**:
+- function Add (ACaption: string): TSpTBXTabItem;  
+  Adds a tab to the control.
+- function Insert(NewIndex: Integer; ACaption: string): TSpTBXTabItem;  
+  Inserts a tab to the control.
+- function GetTabSetHeight: Integer;  
+  Gets the tabs height.
+- procedure MakeVisible(ATab: TSpTBXTabItem);  
+  Scrolls the tabset, if necessary, to ensure a Tab is in view.
+- procedure ScrollLeft;  
+  Scrolls to the previous tab.
+- procedure ScrollRight;  
+  Scrolls to the next tab.
+- procedure ScrollState(out Left, Right: Boolean);  
+  Specifies if it can scroll to the previous and the next tabs.
+- procedure TabClick(ATab: TSpTBXTabItem);  
+  Clicks the specified tab item.
+- property ActiveTab: TSpTBXTabItem;  
+  Selected tab.
+- property Canvas;  
+  Provides access to the drawing area of the control.
+- property Toolbar: TSpTBXTabToolbar;  
+  Access to the toolbar component that the control uses to render the tab items.
+
+**Published**:
+- propety ActiveTabIndex: Integer;  
+  Determines the index of the tab in the list of items maintained by the control. The first (leftmost) tab has an index of 0, the next has 1, and so on. If no tabs are selected, ActiveTabIndex has a value of -1. Set ActiveTabIndex to programmatically change the selected tab in the tab control.
+- property Images: TCustomImageList;  
+  Provides a list of icon images to display for each item in the control.
+- property Items: TTBRootItem;  
+  TabSet items.
+- property TabAutofit: Boolean;  
+  When TabAutofit is true the tabs are resized to fit the tabset.
+- property TabAutofitMaxSize: Integer;  
+  Specifies the maximum size the tabs should have when TabAutofit is true.
+- property TabBackgroundColor: TColor;  
+  Determines the background color of the TabSet control. Use TabBackgroundColor to indicate the color that the tab set control uses to paint the area between the tabs and the border of the control.
+- property TabBackgroundBorders: Boolean;  
+  Determines if the tabs area is painted with borders.
+- property TabCloseButton: Boolean;  
+  Determines the visibility of the close button on the tab items.
+- property TabCloseButtonImageIndex: Integer;  
+  The ImageIndex to use or -1 if the item has no image.
+- property TabDragReorder: Boolean;  
+  When TabDragReorder is true it allows tabs reordering with mouse drag & drop.
+- property TabMaxSize: Integer;  
+  The maximum size tab items can have.
+- property TabPosition: TSpTBXTabPosition;  
+  TSpTBXTabPosition = (ttpTop, ttpBottom);  
+  Determines the TabSet alignment. When TabPosition is ttpTop the tabs are aligned to the top of the control, when TabPosition is ttpBottom the tabs are aligned to the bottom.
+- property TabVisible: Boolean;  
+  Determines whether the tabs are visible or not.
+- OnActiveTabChange (Sender: TObject; TabIndex: Integer);  
+  Occurs when the active tab index is changed.
+- OnActiveTabChanging (Sender: TObject; TabIndex, NewTabIndex: Integer; var Allow: Boolean);  
+  Occurs when the active tab index is about to be changed.
+- OnActiveTabReorder (Sender: TObject; TabIndex: Integer);  
+  Occurs when the active tab is reordered with mouse drag & drop.
+- OnActiveTabReordering (Sender: TObject; TabIndex, NewTabIndex: Integer; var Allow: Boolean);  
+  Occurs when the active tab is about to be reordered with mouse drag & drop.
+- OnDrawBackground (Sender: TObject; ACanvas: TCanvas; ARect: TRect; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
+  Occurs when the control needs to paint the background, the PaintStage indicates the current stage in the drawing process. DefaultDraw indicates whether the control should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the control after the event handler exits. If DefaultDraw remains set to true, the control continues with the default painting process.  
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+
+### TSpTBXTabControl
+**Unit**: SpTBXTabs
+
+**Hierarchy**: TCustomControl - TSpTBXCustomTabSet - TSpTBXTabControl
+
+**Description**: TSpTBXTabControl is a fully customizable multipage TabSet component with toolbar items support, you can add TB2K items. It supports unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles.  
+To add/edit/delete items just double-click the component in the form designer to invoke the Item Editor. In addition to TB2K and SpTBXLib built-in items, regular controls may also be placed. Simply drop them on the component the same way you would on any other control.  
+To add a tab to the control insert a TSpTBXTabItem, for every tab item a TabSheet is created where you can drop the controls related to that page.  
+TSpTBXTabControl inherits many properties, methods, and events from [TSpTBXTabSet](#tsptbxtabset); see its help topic for details on the properties, methods, and events not listed here.
+
+**Public**:
+- function GetPage(Item: TSpTBXTabItem): TSpTBXTabSheet;
+  Returns the tabsheet linked to the specified tab item
+- property ActivePage: TSpTBXTabSheet;
+  The active tabsheet
+- property Pages[Index: Integer]: TSpTBXTabSheet;
+  Read only property that lists all the tab sheets on the control.
+- property PagesCount: Integer
+  Read only property that returns the tabsheet count.
+
+### TSpTBXStatusBar
+**Unit**: SpTBXItem
+
+**Hierarchy**: TCustomControl - TSpTBXCustomStatusBar - TSpTBXStatusBar
+
+**Description**: TSpTBXStatusBar is a fully customizable status bar component with toolbar items support, you can add TB2K items. It supports unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles.  
+To add/edit/delete items just double-click the component in the form designer to invoke the Item Editor. In addition to TB2K and SpTBXLib built-in items, regular controls may also be placed. Simply drop them on the component the same way you would on any other control.  
+To add a status panel just insert a TSpTBXLabelItem and a TSpTBXSeparator item.
+
+![](https://silverpointdev.github.io/sptbxlib/images/statusbar.png)
+
+**Public**:
+- property Toolbar: TSpTBXStatusToolbar;  
+  Access to the toolbar used by the control to hold the items.
+- property View: TTBToolbarView;  
+  Access to the TTBView component that the control uses to render the items on the screen.
+
+**Published**:
+- property Images: TCustomImageList;  
+  Provides a list of icon images to display for each item in the control.
+- property Items: TTBRootItem;  
+  StatusBar items.
+- property SizeGrip;  
+  Determines whether the status bar is resizable at runtime.
+- OnDrawDockBackground (Sender: TObject; ACanvas: TCanvas; ARect: TRect; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);
+  Occurs when the control needs to paint the background, the PaintStage indicates the current stage in the drawing process. DefaultDraw indicates whether the control should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the control after the event handler exits. If DefaultDraw remains set to true, the control continues with the default painting process.  
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+
+### TSpTBXPopupMenu
+**Unit**: SpTBXItems
+
+**Hierarchy**: TTBPopupMenu - TSpTBXPopupMenu
+
+**Description**: TSpTBXPopupMenu extends TTBPopupMenu with an OnInitPopup event to setup the items before the popup is showed, it could be used for example to set the focus to an EditItem inside the popup.
+
+**Public**:
+- function PopupEx(X, Y: Integer; PopupControl: TControl = nil; ReturnClickedItemOnly: Boolean = False): TTBCustomItem;  
+  An enhanced version of the Popup method that returns the item the user selected, or nil if the menu was dismissed with no selection. It also supports a pair of additional parameters:  
+  PopupControl, when is set to a control the PopupMenu will be positioned according to the control coordenates.  
+  ReturnClickedItemOnly, when set to False the OnClick event handler of the selected item will be invoked automatically. If True, the OnClick event handler will not be invoked; the selected item will merely be returned.
+
+**Published**:
+- property ToolBoxPopup: Boolean;  
+  Determines if the popup items are rendered with toolbar style, for example use this property when you want to create a color-picker style popup using the TSpTBXColorPallette item.
+- OnInitPopup (Sender: TObject; PopupView: TTBView);  
+  Use this event to setup the items before the popup is showed.
+
+### TSpTBXFormPopupMenu
+**Unit**: SpTBXFormPopupMenu
+
+**Hierarchy**: TPopupMenu - TSpTBXFormPopupMenu
+
+**Description**: TSpTBXFormPopupMenu is a fully customizable Popup component that can be linked to any control to popup or rolldown a custom Form.
+
+![](https://silverpointdev.github.io/sptbxlib/images/formpopup.png)
+
+**Public**:
+- procedure Popup(X, Y: Integer);  
+  Shows the PopupForm at the coordinates indicated by X and Y parameters.
+- procedure PopupEx(X, Y: Integer; ForceFocus: Boolean); overload;  
+  Shows the PopupForm at the coordinates indicated by X and Y parameters, when ForceFocus is true the PopupForm is focused.
+- procedure PopupEx(PopupControl: TControl; ForceFocus: Boolean); overload;  
+  Shows the PopupForm at the coordinates where PopupControl is placed, when ForceFocus is true the PopupForm is focused.
+- property PopupForm: TCustomForm;  
+  Form to be showed when the Popup is displayed.
+
+**Published**:
+- property BorderStyle: TSpTBXPopupBorderStyleType;  
+  Specifies the border style, the border can be fixed or sizeable.
+- property PopupFocus: Boolean;  
+  Determines if the focus is set to the Popup when it is showed.
+- property ShowShadows: Boolean;  
+  Determines if the shadows are showed or not.
+- OnClosePopup (Sender: TObject; Selected: Boolean);  
+  Occurs when the Popup is closed. If the Selected parameter is true the popup was closed because a selection was made.
+- OnPopupEx (Sender: TObject; var FormWidth, FormHeight: Integer);  
+  Occurs when the Popup is opened. Use the FormWidth and FormHeight params to specify the popup window size.
+
+### TSpTBXMDIHandler
+**Unit**: SpTBXMDIMRU
+
+**Hierarchy**: TComponent - TSpTBXMDIHandler
+
+**Description**: TSpTBXMDIHandler extends TTBMDIHandler with unicode support and items skinning.  
+TSpTBXMDIHandler and TTBMDIHandler are only designed to work with wrapped (ShrinkMode = tbsmWrap) menu bars. To right align the buttons set toolbar's FullSize to true.  
+TSpTBXMDIHandler inherits many properties, methods, and events from TTBMDIHandler; see its help topic for details on the properties, methods, and events not listed here.
+
 
