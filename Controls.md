@@ -1,11 +1,14 @@
 ### TSpTBXDock
-**Unit**: SpTBXItem
+#### Unit
+SpTBXItem
 
-**Hierarchy**: TTBDock - TSpTBXDock
+#### Hierarchy
+TTBDock - TSpTBXDock
 
-**Description**: TSpTBXDock extends TTBDock with support for custom painting events and item alignment, it adds the following properties and events:
+#### Description
+TSpTBXDock extends TTBDock with support for custom painting events and item alignment, it adds the following properties and events:
 
-**Published**:
+#### Published
 - OnCanResize (Sender: TObject; var NewWidth, NewHeight: Integer; var Resize: Boolean);  
   Occurs when an attempt is made to resize the control.
 - OnDrawBackground(Sender: TObject; ACanvas: TCanvas; ARect: TRect; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
@@ -65,5 +68,12 @@
 **Description**: TSpTBXToolWindow extends TTBToolWindow with unicode support and skinning.  
 TSpTBXToolWindow inherits many properties, methods, and events from TTBToolWindow; see its help topic for details on the properties, methods, and events not listed here.
 
+### TSpTBXDockablePanel
+**Unit**: SpTBXDkPanels
 
+**Hierarchy**: TSpTBXCustomToolWindow - TSpTBXCustomDockablePanel - TSpTBXDockablePanel
+
+**Description**: TSpTBXDockablePanel is a fully customizable DockablePanel component with toolbar items support, you can add TB2K items. It supports unicode, custom painting events and has skin type selection, it can render skins and WinXP themes (without using a manifest).
+
+To add/edit/delete items just double-click the component in the form designer to invoke the Item Editor. In addition to TB2K and SpTBXLib built-in items, regular controls may also be placed. Simply drop them on the component the same way you would on any other control.
 
