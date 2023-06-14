@@ -1,14 +1,14 @@
 ### How to use anchored items
-The item should be placed on a TSpTBXToolbar with Stretched setted to True, and ShrinkMode setted to tbsmNone.  
+The item should be placed on a TSpTBXToolbar with Stretch set to True, and ShrinkMode setted to tbsmNone.  
 Just set the item's Anchored property to true, you can use the CustomWidth and CustomHeight properties to set the initial size value.
 
 ###  How to right align an item
-The item should be placed on a TSpTBXToolbar with Stretched setted to True, and ShrinkMode setted to tbsmNone.  
+The item should be placed on a TSpTBXToolbar with Stretch set to True, and ShrinkMode setted to tbsmNone.  
 Just add a TSpTBXRightAlignSpacerItem above the item.  
 ![](https://silverpointdev.github.io/sptbxlib/images/rightaligneditem.png)
 
 ### How to anchor a control inside a toolbar
-The control should be placed on a TSpTBXToolbar with Stretched setted to True, and ShrinkMode setted to tbsmNone.  
+The control should be placed on a TSpTBXToolbar with Stretch set to True, and ShrinkMode setted to tbsmNone.  
 Drop a control on the toolbar and set the control's Align property to alClient or set the Anchors property to include akRight.
 
 ### How to custom paint a control or toolbar item
