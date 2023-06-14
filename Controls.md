@@ -306,4 +306,131 @@ To add a status panel just insert a TSpTBXLabelItem and a TSpTBXSeparator item.
 TSpTBXMDIHandler and TTBMDIHandler are only designed to work with wrapped (ShrinkMode = tbsmWrap) menu bars. To right align the buttons set toolbar's FullSize to true.  
 TSpTBXMDIHandler inherits many properties, methods, and events from TTBMDIHandler; see its help topic for details on the properties, methods, and events not listed here.
 
+### TSpTBXTitleBar
+**Unit**: SpTBXItems
 
+**Hierarchy**: TCustomControl - TSpTBXCompoundItemsControl - TSpTBXCompoundBar - TSpTBXCustomTitleBar
+
+**Description**:
+TSpTBXTitleBar is a fully customizable title bar component with toolbar items support, you can add TB2K items. It supports unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles.  
+To add/edit/delete items just double-click the component in the form designer to invoke the Item Editor. In addition to TB2K and SpTBXLib built-in items, regular controls may also be placed. Simply drop them on the component the same way you would on any other control. 
+
+![](https://silverpointdev.github.io/sptbxlib/images/titlebar.png)
+
+**Public**:
+- function GetClientAreaRect: TRect;  
+  Returns the ClientArea rect.
+- procedure ShowSystemMenu(ScreenPos: TPoint);  
+  Opens the SystemMenu popup.
+- property View: TTBToolbarView;  
+  Access to the TTBView component that the control uses to render the items on the screen.
+
+**Published**:
+- property Active: Boolean;  
+  Determines if the TitleBar is activated.
+- property FixedSize: Boolean;  
+  Determines if the TitleBar can be resized.
+- property FullScreenMaximize: Boolean;  
+  Determines if the TitleBar is maximized at fullscreen.
+- property Images: TCustomImageList;  
+  Provides a list of icon images to display for each item in the control.
+- property Items: TTBRootItem;  
+  TitleBar items.
+- property Options: TSpTBXTitleBarButtonOptions;  
+  Use the Options property to show/hide the default title bar buttons: Caption, Minimize, Maximize, Close, SystemMenu.
+- OnDrawBackground (Sender: TObject; ACanvas: TCanvas; ARect: TRect; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
+  Occurs when the control needs to paint the background.  
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+- OnDrawDockBackground (Sender: TObject; ACanvas: TCanvas; ARect: TRect; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
+  Occurs when the control needs to paint the title bar caption area.  
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+- OnSystemMenuPopup (Sender: TObject; PopupView: TTBView);  
+  Occurs when the SystemMenu popup is opened.
+
+### TSpTBXTextObject
+**Unit**: SpTBXControls
+
+**Hierarchy**: TCustomControl
+
+**Description**: Base class used for all the SpTBXLib controls it supports unicode hints and captions and custom painting events, it adds the following properties and events:
+
+**Public**:
+- procedure GetSize(out TotalR, TextR, GlyphR: TRect);  
+  Returns the size of the control, the size of the text and the size of the glyph.
+- function GetTextFlags: Cardinal;  
+  Returns the text flags used to paint the text.
+- function GetGlyphSize: TSize;  
+  Returns the size of the glyph.
+- property MouseInControl: Boolean;  
+  Read only property used to find out if the mouse is inside the control.
+- property Pushed: Boolean read GetPushed;  
+  Read only property used to find out if the control is being pushed.
+
+### TSpTBXLabel
+**Unit**: SpTBXControls
+
+**Hierarchy**: TSpTBXTextObject - TSpTBXCustomLabel - TSpTBXLabel
+
+**Description**: TSpTBXLabel extends TLabel with support for unicode hints and captions and custom painting events, it inherits many properties, methods, and events from [TSpTBXTextObject](#tsptbxtextobject); see its help topic for details on the properties, methods, and events not listed here.
+
+**Published**:
+- property Alignment: TAlignment;  
+  TAlignment = (taLeftJustify, taRightJustify, taCenter);  
+  Controls the horizontal placement of the caption.
+- property CaptionGlow: Boolean;  
+  Specifies if the caption outline is painted or not.
+- property CaptionGlowColor: TColor;  
+  Specifies the caption outline color.
+- property FocusControl: TControl;  
+  Set FocusControl to the windowed control that should receive focus when the user presses the accelerator key specified by the label. Specify an accelerator key by preceding a character in the label text with an ampersand (&) and setting the ShowAccelChar property to true.
+- property GlyphLayout: TSpGlyphLayout;  
+  TSpGlyphLayout = (ghlGlyphLeft, ghlGlyphTop);  
+  Determines the position of the glyph image.
+- property Images: TCustomImageList;  
+  Provides a list of icon images to display next to the caption.
+- property ImageIndex: Integer;  
+  Identifies the image that appears next to the caption.
+- property LinkText: WideString;  
+  Use the LinkText property to open a folder, execute an application or browse for a web site.
+  Some of the values that LinkText can execute are:
+    - ´mailto:name@name.com´
+    - `http://www.embarcadero.com`
+    - ´ftp://www.embarcadero.com´
+    - ´news://news.jrsoftware.org´
+    - ´C:\Windows´ (opens a folder in Windows Explorer, use the LinkTextParams property to specify the parameters).
+    - ´Notepad.exe´ (runs an application, use the LinkTextParams property to specify the parameters).
+- property LinkTextParams: WideString;  
+  Specifies the parameters to be passed to the LinkText property to execute the link.
+- property LinkFont: TFont;  
+  Specifies the font that is used when the mouse is over the control and LinkText is valid.
+- property Underline: Boolean;  
+  Indicates wether the the label is underlined.
+- property UnderlineColor: TColor;  
+  Specifies the color of the underline.
+- OnDraw (Sender: TObject; ACanvas: TCanvas; ARect: TRect; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
+  Occurs when the control needs to be painted, the PaintStage indicates the current stage in the drawing process. DefaultDraw indicates whether the control should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the control after the event handler exits. If DefaultDraw remains set to true, the control continues with the default painting process.
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+- OnDrawCaption (Sender: TObject; ACanvas: TCanvas; ClientAreaRect: TRect; var ACaption: WideString; var CaptionRect: TRect; IsTextRotated: Boolean; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
+  Occurs when the control needs to paint the caption, the PaintStage indicates the current stage in the drawing process. DefaultDraw indicates whether the control should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the control after the event handler exits. If DefaultDraw remains set to true, the control continues with the default painting process.
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+- OnDrawHint (Sender: TObject; AHintBitmap: TBitmap; var AHint: WideString; var PaintDefault: Boolean);  
+  Occurs when the control needs to paint the hint, AHintBitmap represents the hint canvas, it can change the size, font, and background colors. AHint is the hint text to be painted, and PaintDefault indicates whether the control should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the control after the event handler exits. If DefaultDraw remains set to true, the control continues with the default painting process.  
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+- OnGetImageIndex (Sender: TObject; var AImageList: TCustomImageList; var AItemIndex: integer);  
+  Occurs when the icon image is about to be displayed, use OnGetImageIndex to dynamically assign an ImageList and an ImageIndex to the control before it is displayed.
+
+### TSpTBXCheckBox
+**Unit**: SpTBXControls
+
+**Hierarchy**: TSpTBXTextObject - TSpTBXButtonControl - TSpTBXCustomCheckBox - TSpTBXCheckBox
+
+**Description**: TSpTBXCheckBox extends TCheckBox with support for unicode hints and caption and custom painting events, it inherits many properties, methods, and events from [TSpTBXLabel](#tsptbxlabel); see its help topic for details on the properties, methods, and events not listed here.
+
+**Published**:
+- property AllowGrayed: Boolean;  
+  Determines whether the check box can be in a “grayed” state. If AllowGrayed is set to true, the control has three possible states: checked, unchecked, and grayed. If AllowGrayed is set to false, it has only two possible states: checked and unchecked.
+- property Checked: Boolean;  
+  Specifies whether the control is checked.
+- property State: TCheckBoxState;  
+  TCheckBoxState = (cbUnchecked, cbChecked, cbGrayed);  
+  Indicates whether the check box is selected, deselected, or grayed.
