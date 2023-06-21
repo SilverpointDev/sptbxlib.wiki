@@ -390,7 +390,7 @@ To add/edit/delete items just double-click the component in the form designer to
   Provides a list of icon images to display next to the caption.
 - property ImageIndex: Integer;  
   Identifies the image that appears next to the caption.
-- property LinkText: WideString;  
+- property LinkText: String;  
   Use the LinkText property to open a folder, execute an application or browse for a web site.
   Some of the values that LinkText can execute are:
     - `mailto:name@name.com`
@@ -399,7 +399,7 @@ To add/edit/delete items just double-click the component in the form designer to
     - `news://news.jrsoftware.org`
     - `C:\Windows` (opens a folder in Windows Explorer, use the LinkTextParams property to specify the parameters).
     - `Notepad.exe` (runs an application, use the LinkTextParams property to specify the parameters).
-- property LinkTextParams: WideString;  
+- property LinkTextParams: String;  
   Specifies the parameters to be passed to the LinkText property to execute the link.
 - property LinkFont: TFont;  
   Specifies the font that is used when the mouse is over the control and LinkText is valid.
@@ -410,10 +410,10 @@ To add/edit/delete items just double-click the component in the form designer to
 - OnDraw (Sender: TObject; ACanvas: TCanvas; ARect: TRect; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
   Occurs when the control needs to be painted, the PaintStage indicates the current stage in the drawing process. DefaultDraw indicates whether the control should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the control after the event handler exits. If DefaultDraw remains set to true, the control continues with the default painting process.
   [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
-- OnDrawCaption (Sender: TObject; ACanvas: TCanvas; ClientAreaRect: TRect; var ACaption: WideString; var CaptionRect: TRect; IsTextRotated: Boolean; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
+- OnDrawCaption (Sender: TObject; ACanvas: TCanvas; ClientAreaRect: TRect; var ACaption: String; var CaptionRect: TRect; IsTextRotated: Boolean; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
   Occurs when the control needs to paint the caption, the PaintStage indicates the current stage in the drawing process. DefaultDraw indicates whether the control should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the control after the event handler exits. If DefaultDraw remains set to true, the control continues with the default painting process.
   [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
-- OnDrawHint (Sender: TObject; AHintBitmap: TBitmap; var AHint: WideString; var PaintDefault: Boolean);  
+- OnDrawHint (Sender: TObject; AHintBitmap: TBitmap; var AHint: String; var PaintDefault: Boolean);  
   Occurs when the control needs to paint the hint, AHintBitmap represents the hint canvas, it can change the size, font, and background colors. AHint is the hint text to be painted, and PaintDefault indicates whether the control should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the control after the event handler exits. If DefaultDraw remains set to true, the control continues with the default painting process.  
   [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
 - OnGetImageIndex (Sender: TObject; var AImageList: TCustomImageList; var AItemIndex: integer);  
@@ -736,3 +736,275 @@ To add/edit/delete items just double-click the component in the form designer to
   TSEValueType = (evtInteger, evtFloat, evtHex);  
   Specifies the type of the value. This affects both displaying and editing of the number.
 
+### TSpTBXColorEdit
+**Unit**: SpTBXExtEditors
+
+**Hierarchy**: TEdit - TSpTBXUnicodeEdit - TSpTBXEdit - TSpTBXColorEdit
+
+**Description**: TSpTBXColorEdit is an edit control with a color selection button. It inherits many properties, methods, and events from [TSpTBXEdit](#tsptbxedit); see its help topic for details on the properties, methods, and events not listed here.
+![](https://silverpointdev.github.io/sptbxlib/images/coloredit.png)
+
+**Published**:
+- property SelectedColor: TColor;  
+  Determines the currently selected color.
+- property SelectedFormat: TSpTBXColorTextType;  
+  TSpTBXColorTextType = (  
+  cttDefault, // Use color idents (clWhite), if not possible use Delphi format ($FFFFFF)  
+  cttHTML, // HTML format (#FFFFFF)  
+  cttIdentAndHTML // Use color idents (clWhite), if not possible use HTML format  
+  );
+  Determines how the SelectedColor is formated in the edit box.
+- OnSelectedColorChanged(Sender: TObject);  
+  Occurs when the SelectedColor property is changed.
+
+### TSpTBXComboBox
+**Unit**: SpTBXEditors
+
+**Hierarchy**: TComboBox - TSpTBXComboBox
+
+**Description**: TSpTBXComboBox is a fully customizable edit control, it supports unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from TComboBox; see its help topic for details on the properties, methods, and events not listed here.
+
+**Public**:
+- function GetDropDownButtonRect: TRect;  
+  Returns the Rect corresponding to the dropdown button.
+- function GetMouseInDropDownButton: Boolean;  
+  Returns True if the mouse is over the dropdown button.
+- procedure InvalidateFrame;  
+  Invalidates the control frame.
+- property MouseInControl: Boolean;  
+  Returns True if the mouse is over the edit control.
+
+**Published**:
+- property AutoItemHeight: Boolean;  
+  Use this to automatically calculate the ItemHeight property when the Style is csDropDown, csDropDownList or csSimple.
+- property HotTrack: Boolean;  
+  Specifies whether the control borders are highlighted when the mouse passes over.
+- OnDrawBackground(Sender: TObject; ACanvas: TCanvas; ARect: TRect; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
+  Occurs when the control needs to be painted, the PaintStage indicates the current stage in the drawing process. DefaultDraw indicates whether the control should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the control after the event handler exits. If DefaultDraw remains set to true, the control continues with the default painting process.  
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+
+### TSpTBXFontComboBox
+**Unit**: SpTBXExtEditors
+
+**Hierarchy**: TComboBox - TSpTBXComboBox - TSpTBXFontComboBox
+
+**Description**: TSpTBXFontComboBox is a ComboBox that displays all the installed fonts on the system. It inherits many properties, methods, and events from [TSpTBXComboBox](#tsptbxcombobox); see its help topic for details on the properties, methods, and events not listed here.
+![](https://silverpointdev.github.io/sptbxlib/images/fontcombobox.png)
+
+**Public**:
+- procedure MRUAdd(AFontName: TFontName);  
+  Adds a new MRU font to the font list.
+- function MRUDelete(AFontName: TFontName): Boolean;  
+  Deletes a MRU font from the font list.
+- property MRUCount: Integer read FMRUCount;  
+  Returns the number of MRU fonts on the font list.
+
+**Published**:
+- property FontPreview: Boolean;  
+  Determines if the Font Preview Panel has to be visible when the ComboBox is dropped down.  
+  The Font Preview Panel is a small window that is placed at the right side of the ComboBox list that shows a small sample of the selected font.
+- property FontNamePreview: Boolean;  
+  Determines if the items of the ComboBox list are painted using the font that they represent.
+- property MaxMRUItems: Integer;  
+  Specifies the maximum MRU items the ComboBox should have.
+- property SelectedFont: TFontName;  
+  Determines the current selected font.
+- OnFontPreview (Sender: TObject; var AText: String);  
+  Occurs when the Font Preview Panel is showed, change the AText param to change the text sample that is used to show the selected font.
+
+### TSpTBXListBox
+**Unit**: SpTBXEditors
+
+**Hierarchy**: TListBox - TSpTBXListBox
+
+**Description**: TSpTBXListBox is a fully customizable listbox control, it supports unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from TListBox; see its help topic for details on the properties, methods, and events not listed here.
+
+**Public**:
+- property HotTracking: Boolean;  
+  Returns True if the mouse is over the control.
+
+**Published**:
+- property HotTrack: Boolean;  
+  Specifies whether the control borders are highlighted when the mouse passes over.
+- OnDrawItemBackground(Control: TWinControl; Index: Integer; Rect: TRect; State: TOwnerDrawState);  
+  Occurs when the items needs to be painted, the State indicates whether the item is selected, checked, focused, and so on.  
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+
+### TSpTBXCheckListBox
+**Unit**: SpTBXEditors
+
+**Hierarchy**: TCheckListBox - TSpTBXCheckListBox
+
+**Description**: TSpTBXCheckListBox is a fully customizable check listbox control, it supports unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from TCheckListBox; see its help topic for details on the properties, methods, and events not listed here.
+
+**Public**:
+- property HotTracking: Boolean;  
+  Returns True if the mouse is over the control.
+
+**Published**:
+- property HotTrack: Boolean;  
+  Specifies whether the control borders are highlighted when the mouse passes over.
+- OnDrawItemBackground(Control: TWinControl; Index: Integer; Rect: TRect; State: TOwnerDrawState);  
+  Occurs when the items needs to be painted, the State indicates whether the item is selected, checked, focused, and so on.  
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+
+### TSpTBXColorListBox
+**Unit**: SpTBXExtEditors
+
+**Hierarchy**: TListBox - TSpTBXListBox - TSpTBXColorListBox
+
+**Description**: TSpTBXColorListBox is a fully customizable listbox control that lets users select a color, it supports unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from [TSpTBXListBox](#tsptbxlistbox); see its help topic for details on the properties, methods, and events not listed here.
+
+**Public**:
+- procedure AddColor(AColor: TColor; AColorName: string);  
+  Adds a new color to the ListBox.
+- function ColorCount: Integer;  
+  Returns the color count.
+- property Colors[Index: Integer]: TColor;  
+  Use this property to get a color from a specified index.
+- property ColorNames[Index: Integer]: string;  
+  Use this property to get a color name from a specified index.
+
+**Published**:
+- property Selected: TColor;  
+  Determines the selected color.
+- property Style: TSpTBXColorListBoxStyles;  
+  TSpTBXColorListBoxStyle = (  
+    clbsStandardColors, // First 16 RGBI colors + 4 additional extended colors  
+    clbsSystemColors, // System colors  
+    clbsIncludeNone, // Include clNone color  
+    clbsIncludeDefault, // Include clDefault color  
+    clbsCustomColor, // First color is customizable  
+    clbsPrettyNames, // Draw text with pretty names  
+    clbsNoneAsTransparent // Draw clNone as transparent color  
+  );
+  Determines how the ListBox is populated.
+
+### TSpTBXPageScroller
+**Unit**: SpTBXPageScroller
+
+**Hierarchy**: TWinControl - TSpTBXPageScroller
+
+**Description**: TSpTBXPageScroller serves the same purpose as standard TPageScroller and TScrollBox allowing access to child controls when the client area is larger than the window of the page scroller itself. However, there are some substantial differences in the way it is handled. For example, TSpTBXPageScroller allows having child controls with the Align property set.
+Currently, the proper alignment of child controls can be obtained if their Align property is set to alTop, alClient, or alBottom for vertical page scrollers, and alLeft, alClient, or alRight for horizontal page scrollers. The further restriction is that only one control amongst children can have alClient alignment.
+
+**Public**:
+- property Position: Integer;  
+  Specifies the scroll position of the page scroller.
+
+**Published**:
+- property AutoRange: Boolean;  
+  When set to True the page scroller calculates the range of scrolling automatically.
+- property AutoScroll: Boolean;  
+  Controls how the scrolling is activated. If AutoScroll is set to True (default), the scrolling starts when the mouse cursor is hovered over a scroll button button. When AutoScroll is set to False, the button needs to be pushed.
+- property ButtonSize: Integer;  
+  The size of scrolling buttons. The scrolling buttons are visible only when Range exceeds the size of the control.
+- property Margin: Integer;  
+  Specifies the margin between the contained controls and the inside edges of the page scroller.
+- property Orientation: TSpTBXPageScrollerOrientation;  
+  TSpTBXPageScrollerOrientation = (tpsoVertical, tpsoHorizontal);  
+  Defines the direction of scrolling.
+- property Range: Integer;  
+  Defines the range of scrolling. Setting range explicitly will also set AutoRange to False.
+
+### TSpTBXCustomizer
+**Unit**: SpTBXCustomizer
+
+**Hierarchy**: TComponent - TSpTBXCustomizer
+
+**Description**: TSpTBXCustomizer is a toolbar customizer component, it supports unicode, Drag and Drop and skins.  
+To add/edit/delete items just double-click the component in the form designer to invoke the Item Editor.
+
+**Public**:
+- procedure Close;  
+  Closes the customizer form.
+- procedure DeleteLayout;  
+  Deletes the specified layout from an ini file or registry.
+- procedure Load;  
+  Loads the items and layouts from an ini file or registry.
+- procedure LoadLayout;  
+  Loads a specified layout.
+- procedure Reset;  
+  Restores the default toolbar items position and customizer options.
+- procedure Save;  
+  Saves the items and layouts to an ini file or registry.
+- procedure SaveLayout;  
+  Saves the current layout.
+- procedure Show;  
+  Shows the customizer form.
+- procedure ShowEmbedded(AParent: TWinControl = nil);  
+  Embeds and shows the customizer form. You can embed the customizer to another control, but the form of this control cannot be modal or the drag & drop will not work. You also need to close the customizer explicitly by calling the Close method.
+- property CustomizeForm: TSpTBXCustomCustomizeForm;  
+  Gets the customizer form instance.
+- property Layouts: TStringList;  
+  Gets the layouts list.
+- property Showing: Boolean;  
+  Showing is true when the form customizer is visible.
+
+**Published**:
+- property MenuBar: TTBCustomToolbar;  
+  The customizer uses this property to fill all the items shortcuts.
+- property Images: TCustomImageList;  
+  Provides a list of icon images to display for each item in the control.
+- property Items: TTBRootItem;  
+  Customizer items.
+- property SaveFormState: Boolean;  
+  When True it will save the form state to the ini file or registry.
+- OnShow (Sender: TObject);  
+  Occurs when the customizer form is showed.
+- OnClose (Sender: TObject);  
+  Occurs when the customizer form is closed.
+- OnGetCustomizeForm (Sender: TObject; var CustomizeFormClass: TSpTBXCustomizeFormClass);  
+  Use this event to replace the customizer form type.
+- OnGetShortcutsList (Sender: TObject; AItem: TTBCustomItem; var Accept: Boolean);  
+  Use this event to filter the Shortcuts list.
+- OnLoad (Sender: TObject; ExtraOptions: TStringList);  
+  Occurs when the items customizations are loaded from the ini file or registry.
+- OnSave (Sender: TObject; ExtraOptions: TStringList);  
+  Occurs when the items customizations are saved to the ini file or registry.  
+  To load and store your custom data or options related to the application use the OnLoad and OnSave events:  
+  ```delphi
+  procedure TForm1.SpTBXCustomizer1Save(Sender: TObject;
+    LayoutName: String; ExtraOptions: TStringList);
+  begin
+    // Save the Form's font size
+    ExtraOptions.Values['FontSize'] := IntToStr(Font.Size);
+  end;
+  
+  procedure TForm1.SpTBXCustomizer1Load(Sender: 
+  TObject; LayoutName: String; ExtraOptions: TStringList);
+  var
+    S: string;
+  begin
+    // Restore the Form's font size
+    S := ExtraOptions.Values['FontSize'];
+    if S <> '' then
+      Font.Size := StrToInt(S);
+  end;
+  ```
+- OnLayoutLoad (Sender: TObject; LayoutName: string; ExtraOptions: TStringList);  
+  Occurs when a layout is loaded.
+- OnLayoutSave (Sender: TObject; LayoutName: string; ExtraOptions: TStringList);  
+  Occurs when a layout is saved.  
+  The layout is just the position and visibility of the toolbars and dockable panels, but you can store more options related to it. To store custom data or options related to a specific layout use OnLayoutLoad and OnLayoutSave events:  
+  ```delphi
+  procedure TForm1.SpTBXCustomizer1LayoutSave(Sender: TObject; LayoutName: String; ExtraOptions: TStringList);
+  begin
+    // Save the Form's WindowState
+    ExtraOptions.Values['MyOption'] := IntToStr(Ord(WindowState));
+  end;
+  
+  procedure TForm1.SpTBXCustomizer1LayoutLoad(Sender: TObject; LayoutName: String; ExtraOptions: TStringList);
+  var
+    S: string;
+  begin
+    // Restore the Form's WindowState
+    S := ExtraOptions.Values['MyOption'];
+    if S <> '' then
+      WindowState := TWindowState(StrToInt(S));
+  end;
+  ```
+- OnIconOptionsChange (Sender: TObject; Toolbar: TTBCustomToolbar; UseSmallImages: Boolean);  
+  Occurs when the user changes the toolbar icon options in the customizer form.
+- OnSkinChange (Sender: TObject);  
+  Occurs when the theme is changed.
