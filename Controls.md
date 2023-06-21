@@ -393,12 +393,12 @@ To add/edit/delete items just double-click the component in the form designer to
 - property LinkText: WideString;  
   Use the LinkText property to open a folder, execute an application or browse for a web site.
   Some of the values that LinkText can execute are:
-    - ´mailto:name@name.com´
+    - `mailto:name@name.com`
     - `http://www.embarcadero.com`
-    - ´ftp://www.embarcadero.com´
-    - ´news://news.jrsoftware.org´
-    - ´C:\Windows´ (opens a folder in Windows Explorer, use the LinkTextParams property to specify the parameters).
-    - ´Notepad.exe´ (runs an application, use the LinkTextParams property to specify the parameters).
+    - `ftp://www.embarcadero.com`
+    - `news://news.jrsoftware.org`
+    - `C:\Windows` (opens a folder in Windows Explorer, use the LinkTextParams property to specify the parameters).
+    - `Notepad.exe` (runs an application, use the LinkTextParams property to specify the parameters).
 - property LinkTextParams: WideString;  
   Specifies the parameters to be passed to the LinkText property to execute the link.
 - property LinkFont: TFont;  
@@ -434,3 +434,51 @@ To add/edit/delete items just double-click the component in the form designer to
 - property State: TCheckBoxState;  
   TCheckBoxState = (cbUnchecked, cbChecked, cbGrayed);  
   Indicates whether the check box is selected, deselected, or grayed.
+
+### TSpTBXRadioButton
+**Unit**: SpTBXControls
+
+**Hierarchy**: TSpTBXTextObject - TSpTBXButtonControl - TSpTBXCustomRadioButton - TSpTBXRadioButton
+
+**Description**: TSpTBXRadioButton extends TTBXRadioButton with support for unicode hints and caption and custom painting events.  
+TSpTBXRadioButton inherits many properties, methods, and events from [TSpTBXLabel](#tsptbxlabel); see its help topic for details on the properties, methods, and events not listed here.
+
+**Published**:
+- property Checked: Boolean;  
+  Specifies whether the control is checked.
+- property GroupIndex: Integer;  
+  Use GroupIndex to separate radio buttons contained within the same windowed control container into several logical groups.
+
+### TSpTBXButton
+**Unit**: SpTBXControls
+
+**Hierarchy**: TSpTBXTextObject - TSpTBXButtonControl - TSpTBXCustomButton - TSpTBXButton
+
+**Description**: TSpTBXButton extends TButton with support for unicode captions and custom painting events.  
+TSpTBXButton inherits many properties, methods, and events from [TSpTBXLabel](#tsptbxlabel); see its help topic for details on the properties, methods, and events not listed here.
+
+**Published**:
+- property Bitmap: TBitmap;  
+  Specifies the skin bitmap to be used to paint the button. The bitmap should have 4 states normal, hottrack, pushed, disabled.  
+  For example:  
+  ![](https://silverpointdev.github.io/sptbxlib/images/bitmapskin.png)
+- property BitmapTransparent: Boolean;
+  Specifies whether the Bitmap property is transparent, the transparent color is determined by the bottom-leftmost pixel of the bitmap image.
+- property Cancel: Boolean;  
+  If Cancel is true, the button’s OnClick event handler executes when the user presses Esc. Although an application can have more than one Cancel button, the form calls the OnClick event handler only for the first visible button in the tab order.
+- property Checked: Boolean;  
+  Specifies whether the control is checked.
+- property Default: Boolean;  
+  Determines whether the button’s OnClick event handler executes when the Enter key is pressed. Although an application can have more than one Default button, the form calls the OnClick event handler only for the first visible button in the tab order. Moreover, any button that has focus becomes the Default button temporarily; hence, if the user selects another button before pressing Enter, the selected button’s OnClick event handler executes instead.
+- property DropDownArrow: Boolean;  
+  Determines if an arrow icon is painted when DropDownMenu is used.
+- property Flat: Boolean;  
+  Determines whether the button has a 3D border when the mouse is not over the control.
+- property GlyphLayout: TSpGlyphLayout  
+  TSpGlyphLayout = (ghlGlyphLeft, ghlGlyphTop);  
+  Determines the position of the glyph image.
+- property GroupIndex: Integer;  
+  Use GroupIndex to separate buttons contained within the same windowed control container into several logical groups.
+- property ModalResult: TModalResult;  
+  Determines whether and how the button closes its (modal) parent form. Setting the ModalResult property is an easy way to make clicking the button close a modal form. When a button is clicked, the ModalResult property of its parent form is set to the same value as the button’s ModalResult property.
+
