@@ -485,5 +485,254 @@ To add/edit/delete items just double-click the component in the form designer to
 
 **Hierarchy**: TSpTBXTextObject - TSpTBXButtonControl - TSpTBXCustomButton - TSpTBXCustomSpeedButton - TSpTBXSpeedButton
 
-**Description**: TSpTBXSpeedButton extends TSpeedButton with support for unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from [TSpTBXButton](http://www.silverpointdevelopment.com/sptbxlib/reference.htm#tsptbxbutton); see its help topic for details on the properties, methods, and events not listed here.
+**Description**: TSpTBXSpeedButton extends TSpeedButton with support for unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from [TSpTBXButton](#tsptbxbutton); see its help topic for details on the properties, methods, and events not listed here.
+
+### TSpTBXProgressBar
+**Unit**: SpTBXControls
+
+**Hierarchy**: TSpTBXTextObject - TSpTBXCustomProgressBar - TSpTBXProgressBar
+
+**Description**: TSpTBXProgressBar is a fully customizable progress bar component, it supports unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from [TSpTBXLabel](#tsptbxlabel); see its help topic for details on the properties, methods, and events not listed here.
+
+**Published**:
+- property CaptionType: TSpTBXProgressCaption;  
+  TSpTBXProgressCaption = (pctNone, pctDefault, pctPercentage, pctProgress);  
+  Determines how the caption is painted.
+- property Max: Integer;  
+  Specifies the upper limit of the range of possible positions.
+- property Min: Integer;  
+  Specifies the lower limit of the range of possible positions.
+- property Position: Integer;  
+  Specifies the current position of the progress bar.
+- property Smooth: Boolean;  
+  Specifies whether the progress bar is smooth or segmented, this property only works when the ThemeType is thtNone.
+- property Vertical: Boolean;  
+  Specifies whether the progress bar is oriented vertically or horizontally.
+
+### TSpTBXTrackBar
+**Unit**: SpTBXControls
+
+**Hierarchy**: TWinControl - TTrackBar - TSpTBXTrackBar
+
+**Description**: TSpTBXTrackBar is a fully customizable track bar component, it supports transparency, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from TTrackBar; see its help topic for details on the properties, methods, and events not listed here.
+
+**Public**:
+- function MouseInThumb: Boolean;  
+  Returns True if the mouse is over the slider of the track bar.
+- procedure ForceRepaint;  
+  Repaints the track bar.
+
+**Published**:
+- property TickMarks: TSpTBXTickMark;  
+  TSpTBXTickMark = (tmxBottomRight, tmxTopLeft, tmxBoth, tmxCenter);  
+  Specifies the location of the tick marks.
+- OnDrawChannel (Sender: TObject; ACanvas: TCanvas; ARect: TRect; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
+  Occurs when the control needs to paint the channel part of the track bar.  
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+- OnDrawChannelTics (Sender: TObject; ACanvas: TCanvas; X, Y: Integer; var PaintDefault: Boolean);  
+  Occurs when the control needs to paint the channel tics of the track bar.  
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+- OnDrawThumb (Sender: TObject; ACanvas: TCanvas; ARect: TRect; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
+  Occurs when the control needs to paint the slider of the track bar.  
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+
+### TSpTBXSplitter
+**Unit**: SpTBXControls
+
+**Hierarchy**: TCustomControl - TSpTBXCustomPanel - TSpTBXCustomSplitter - TSpTBXSplitter
+
+**Description**: TSpTBXSplitter is a fully customizable splitter component, it supports transparency, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from TSplitter; see its help topic for details on the properties, methods, and events not listed here.
+
+**Public**:
+- function ValidateSplitControl(var SplitControl: TControl): Boolean;  
+  Returns a valid SplitControl. The SplitControl is the control the splitter should resize.
+- procedure ChangeSplitControlSize(NewControlSize: Integer);  
+  Resizes the SplitControl.
+- procedure InvalidateGrip;  
+  Invalidates the grip handle of the splitter.
+- procedure Minimize;  
+  Minimizes the splitter.
+- procedure Restore;  
+  Restores the splitter.
+- procedure Toggle;  
+  Minimizes or restores the splitter.
+- property GripRect: TRect;  
+  Returns the grip handle rect of the splitter
+- property Minimized: Boolean;  
+  Returns true if the splitter is minimized.
+- property MouseOverGrip: Boolean;  
+  Returns true if the mouse pointer is over the grip handle.
+- property Moving: Boolean;  
+  Returns true if the splitter is being moved.
+
+**Published**:
+- property GripSize: Integer;  
+  Specifies the grip handle size.
+- property MinSize: Integer;  
+  Specifies the minimum size, in pixels, of the panes on either side of the splitter.
+- property ResizeStyle: TResizeStyle;  
+  TResizeStyle = (rsNone, rsLine, rsUpdate, rsPattern);  
+  Specifies the effect of moving the splitter.
+- OnDrawBackground(Sender: TObject; ACanvas: TCanvas; ARect: TRect; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
+  Occurs when the control needs to be painted, the PaintStage indicates the current stage in the drawing process. DefaultDraw indicates whether the control should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the control after the event handler exits. If DefaultDraw remains set to true, the control continues with the default painting process.  
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+- OnMoving (Sender: TObject; var NewSize: Integer; var Accept: Boolean);  
+  Occurs when the splitter is being moved.
+- OnMoved (Sender: TObject);  
+  Occurs after the splitter was moved.
+
+### TSpTBXPanel
+**Unit**: SpTBXControls
+
+**Hierarchy**: TCustomControl - TSpTBXCustomPanel - TSpTBXPanel
+
+**Description**: TSpTBXPanel is a fully customizable panel component, it supports transparency, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles.
+
+**Public**:
+- procedure InvalidateBackground(InvalidateChildren: Boolean = True);  
+  Invalidates the background of the control. If InvalidateChildren it recursively invalidates all the control childrens.
+- property HotTracking: Boolean read FHotTracking;  
+  Specifies whether the panel borders are being highlighted.
+
+**Published**:
+- property Borders: Boolean;  
+  Specifies whether the panel borders are visible or not.
+- property BorderType: TSpTBXPanelBorder;  
+  TSpPanelBorder = (pbrRaised, pbrDoubleRaised, pbrSunken, pbrDoubleSunken, pbrBumped, pbrEtched, pbrFramed);  
+  Specifies the border type.
+- property HotTrack: Boolean;  
+  Specifies whether the panel borders are highlighted when the mouse passes over.
+- property TBXStyleBackground: Boolean;  
+  Use the TBXStyleBackground to paint a TBX style background.  
+- OnDrawBackground(Sender: TObject; ACanvas: TCanvas; ARect: TRect; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
+  Occurs when the control needs to be painted, the PaintStage indicates the current stage in the drawing process. DefaultDraw indicates whether the control should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the control after the event handler exits. If DefaultDraw remains set to true, the control continues with the default painting process.
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+
+### TSpTBXGroupBox
+**Unit**: SpTBXControls
+
+**Hierarchy**: TCustomControl - TSpTBXCustomPanel - TSpTBXGroupBox
+
+**Description**: TSpTBXGroupBox is a fully customizable group box component, it supports unicode, transparency, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles.
+
+**Published**:
+- property Borders: Boolean;  
+  Specifies whether the panel borders are visible or not.
+- property BorderType: TSpTBXPanelBorder;  
+  TSpPanelBorder = (pbrRaised, pbrDoubleRaised, pbrSunken, pbrDoubleSunken, pbrBumped, pbrEtched, pbrFramed);  
+  Specifies the border type.
+- property TBXStyleBackground: Boolean;  
+  Use the TBXStyleBackground to paint a TBX style background.
+- OnDrawBackground(Sender: TObject; ACanvas: TCanvas; ARect: TRect; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
+  Occurs when the control needs to be painted, the PaintStage indicates the current stage in the drawing process. DefaultDraw indicates whether the control should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the control after the event handler exits. If DefaultDraw remains set to true, the control continues with the default painting process.
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+
+### TSpTBXRadioGroup
+**Unit**: SpTBXControls
+
+**Hierarchy**: TCustomControl - TSpTBXCustomPanel - TSpTBXCustomGroupBox - TSpTBXCustomRadioGroup - TSpTBXRadioGroup
+
+**Description**: TSpTBXRadioGroup is a fully customizable radio group box component, it supports unicode, transparency, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from [TSpTBXGroupBox](#tsptbxgroupbox); see its help topic for details on the properties, methods, and events not listed here.
+
+**Published**:
+- property Columns: Integer;  
+  Specifies number of columns in the radio group.
+- property ItemIndex: Integer;  
+  Indicates which radio button in the group is currently selected.
+- property Items: TStrings;  
+  Lists the radio buttons in the radio group.
+
+### TSpTBXEdit
+**Unit**: SpTBXEditors
+
+**Hierarchy**: TEdit - TSpTBXUnicodeEdit - TSpTBXEdit
+
+**Description**: TSpTBXEdit is a fully customizable edit control, it supports unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from TEdit; see its help topic for details on the properties, methods, and events not listed here.
+
+**Public**:
+- function AddEditButton(AAlign: TAlign = alRight; AWidth: Integer = -1): TSpTBXEditButton;  
+  Adds a button to the edit control.
+- function HasEditButton: Boolean;  
+  Returns True if the edit has an edit-button.
+- property MouseInControl: Boolean;  
+  Specifies if the mouse is over the edit control.
+
+**Published**:
+- property Alignment: TAlignment;  
+  TAlignment = (taLeftJustify, taRightJustify, taCenter);  
+  Controls the horizontal placement of the text. Set Alignment to specify how the text is justified within the ClientRect of the control.
+- property HotTrack: Boolean;  
+  Specifies whether the control borders are highlighted when the mouse passes over.
+- OnDrawBackground(Sender: TObject; ACanvas: TCanvas; ARect: TRect; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
+  Occurs when the control needs to be painted, the PaintStage indicates the current stage in the drawing process. DefaultDraw indicates whether the control should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the control after the event handler exits. If DefaultDraw remains set to true, the control continues with the default painting process.
+  [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
+
+### TSpTBXButtonEdit
+**Unit**: SpTBXEditors
+
+**Hierarchy**: TEdit - TSpTBXUnicodeEdit - TSpTBXEdit - TSpTBXButtonEdit
+
+**Description**: TSpTBXButtonEdit is a fully customizable edit control, it supports unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from [TSpTBXEdit](#tsptbxedit); see its help topic for details on the properties, methods, and events not listed here.
+
+**Published**:
+- property EditButton: TSpTBXEditButton;  
+  EditButton is the attached button control.
+
+### TSpTBXSpinEdit
+**Unit**: SpTBXEditors
+
+**Hierarchy**: TEdit - TSpTBXUnicodeEdit - TSpTBXEdit - TSpTBXSpinEdit
+
+**Description**: TSpTBXSpinEdit is a fully customizable edit control, it supports unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from [TSpTBXEdit](#tsptbxedit); see its help topic for details on the properties, methods, and events not listed here.
+
+**Published**:
+- property SpinButton: TSpTBXSpinButton;  
+  SpinButton is the attached spin button.
+- property SpinOptions: TSpTBXSpinEditOptions;  
+  Property that holds the spin edit options, refer to [TSpTBXSpinEditOptions](#tsptbxspineditoptions) for more info.
+- property Value: Extended;  
+  This property conains the numeric value displayed by the control in floating point format.  
+  When ValueType if set to evtInteger or evtHex, the Value property is automatically rounded to the nearest integer. In this case it may also be convenient to access the numeric value using the AsInteger property.
+- OnValueChanged(Sender: TObject);  
+  Occurs when the value property is changed.
+
+### TSpTBXSpinEditOptions
+**Unit**: SpTBXEditors
+
+**Hierarchy**: TPersistent - TSpTBXSpinEditOptions
+
+**Description**: TSpTBXSpinEditOptions is a class used by the spin edit controls (TSpTBXSpinEdit and TSpTBXSpinEditItem) to hold the spin edit options.
+
+**Public**:
+- procedure ValueInc;  
+  Increments the value using the Increment property.
+- procedure ValueDec;  
+  Decrements the value using the Increment property.
+- property ValueAsInteger: Int64;  
+  Specifies the Value as an integer.
+
+**Published**:
+- property Decimal: TDecimal;  
+  Number of digits after the decimal separator.
+- property Increment: Extended;  
+  Specifies the amount by which the Value property changes when one of the spin buttons is pressed or when either the up or down arrow key is pressed.
+- property MaxValue: Extended;  
+  Use MaxValue to limit the largest Value that can be entered.
+- property MinValue: Extended;  
+  Use MinValue to limit the smallest Value that can be entered.
+- property MouseWheel: Boolean;  
+  When set to True the mouse wheel increments or decrements the Value.
+- property Postfix: String;  
+  The string of characters which appears after the number. Use Postfix to display units, percentage, etc.
+- property Prefix: String;  
+  The string of characters which appears before the number. For example, prefix can be used to display currency symbols.
+- property Value: Extended;  
+  This property conains the numeric value displayed by the control in floating point format.  
+  When ValueType if set to evtInteger or evtHex, the Value property is automatically rounded to the nearest integer. In this case it may also be convenient to access the numeric value using the AsInteger property.
+- property ValueSnap: Boolean;  
+  Snap controls how the number is altered using the spin buttons. When the snapping is activated, the new Value after pressing the button is snapped to the grid with the step equal to Increment.  
+  For example, consider the situation when the current Value is 0.32 and Increment is 0.1. When snapping is disabled, pressing the up button will change Value to 0.42, but with snapping the new Value will be 0.4. Correspondingly, pressing the down button in the first case, will change Value to 0.22, and with snapping it will be 0.2.
+- property ValueType: TSEValueType;  
+  TSEValueType = (evtInteger, evtFloat, evtHex);  
+  Specifies the type of the value. This affects both displaying and editing of the number.
 
