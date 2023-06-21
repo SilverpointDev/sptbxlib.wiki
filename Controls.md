@@ -352,7 +352,7 @@ To add/edit/delete items just double-click the component in the form designer to
 
 **Hierarchy**: TCustomControl
 
-**Description**: Base class used for all the SpTBXLib controls it supports unicode hints and captions and custom painting events, it adds the following properties and events:
+**Description**: Base class used for all the SpTBXLib controls, adds support for unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It adds the following properties and events:
 
 **Public**:
 - procedure GetSize(out TotalR, TextR, GlyphR: TRect);  
@@ -371,7 +371,7 @@ To add/edit/delete items just double-click the component in the form designer to
 
 **Hierarchy**: TSpTBXTextObject - TSpTBXCustomLabel - TSpTBXLabel
 
-**Description**: TSpTBXLabel extends TLabel with support for unicode hints and captions and custom painting events, it inherits many properties, methods, and events from [TSpTBXTextObject](#tsptbxtextobject); see its help topic for details on the properties, methods, and events not listed here.
+**Description**: TSpTBXLabel extends TLabel with support for unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from [TSpTBXTextObject](#tsptbxtextobject); see its help topic for details on the properties, methods, and events not listed here.
 
 **Published**:
 - property Alignment: TAlignment;  
@@ -424,7 +424,7 @@ To add/edit/delete items just double-click the component in the form designer to
 
 **Hierarchy**: TSpTBXTextObject - TSpTBXButtonControl - TSpTBXCustomCheckBox - TSpTBXCheckBox
 
-**Description**: TSpTBXCheckBox extends TCheckBox with support for unicode hints and caption and custom painting events, it inherits many properties, methods, and events from [TSpTBXLabel](#tsptbxlabel); see its help topic for details on the properties, methods, and events not listed here.
+**Description**: TSpTBXCheckBox extends TCheckBox with support for unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from [TSpTBXLabel](#tsptbxlabel); see its help topic for details on the properties, methods, and events not listed here.
 
 **Published**:
 - property AllowGrayed: Boolean;  
@@ -440,8 +440,7 @@ To add/edit/delete items just double-click the component in the form designer to
 
 **Hierarchy**: TSpTBXTextObject - TSpTBXButtonControl - TSpTBXCustomRadioButton - TSpTBXRadioButton
 
-**Description**: TSpTBXRadioButton extends TTBXRadioButton with support for unicode hints and caption and custom painting events.  
-TSpTBXRadioButton inherits many properties, methods, and events from [TSpTBXLabel](#tsptbxlabel); see its help topic for details on the properties, methods, and events not listed here.
+**Description**: TSpTBXRadioButton extends TTBXRadioButton with support for unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from [TSpTBXLabel](#tsptbxlabel); see its help topic for details on the properties, methods, and events not listed here.
 
 **Published**:
 - property Checked: Boolean;  
@@ -454,8 +453,7 @@ TSpTBXRadioButton inherits many properties, methods, and events from [TSpTBXLabe
 
 **Hierarchy**: TSpTBXTextObject - TSpTBXButtonControl - TSpTBXCustomButton - TSpTBXButton
 
-**Description**: TSpTBXButton extends TButton with support for unicode captions and custom painting events.  
-TSpTBXButton inherits many properties, methods, and events from [TSpTBXLabel](#tsptbxlabel); see its help topic for details on the properties, methods, and events not listed here.
+**Description**: TSpTBXButton extends TButton with support for unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from [TSpTBXLabel](#tsptbxlabel); see its help topic for details on the properties, methods, and events not listed here.
 
 **Published**:
 - property Bitmap: TBitmap;  
@@ -481,4 +479,11 @@ TSpTBXButton inherits many properties, methods, and events from [TSpTBXLabel](#t
   Use GroupIndex to separate buttons contained within the same windowed control container into several logical groups.
 - property ModalResult: TModalResult;  
   Determines whether and how the button closes its (modal) parent form. Setting the ModalResult property is an easy way to make clicking the button close a modal form. When a button is clicked, the ModalResult property of its parent form is set to the same value as the button’s ModalResult property.
+
+### TSpTBXSpeedButton
+**Unit**: SpTBXControls
+
+**Hierarchy**: TSpTBXTextObject - TSpTBXButtonControl - TSpTBXCustomButton - TSpTBXCustomSpeedButton - TSpTBXSpeedButton
+
+**Description**: TSpTBXSpeedButton extends TSpeedButton with support for unicode, custom painting events and has skin type selection, it can render skins, Windows themes and VCL Delphi styles. It inherits many properties, methods, and events from [TSpTBXButton](http://www.silverpointdevelopment.com/sptbxlib/reference.htm#tsptbxbutton); see its help topic for details on the properties, methods, and events not listed here.
 
