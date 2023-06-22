@@ -27,10 +27,10 @@
 - property Wrapping: TTextWrapping;  
   TTextWrapping = (twNone, twEndEllipsis, twPathEllipsis, twWrap);  
   Determines the item caption wrapping.
-- OnDrawCaption (Sender: TObject; ACanvas: TCanvas; ClientAreaRect: TRect; var ACaption: WideString; var CaptionRect: TRect; IsTextRotated: Boolean; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
+- OnDrawCaption (Sender: TObject; ACanvas: TCanvas; ClientAreaRect: TRect; var ACaption: string; var CaptionRect: TRect; IsTextRotated: Boolean; const PaintStage: TSpTBXPaintStage; var PaintDefault: Boolean);  
   Occurs when the item needs to paint the caption, the PaintStage indicates the current stage in the drawing process. DefaultDraw indicates whether the item should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the item after the event handler exits. If DefaultDraw remains set to true, the item continues with the default painting process.  
   [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
-- OnDrawHint (Sender: TObject; AHintBitmap: TBitmap; var AHint: WideString; var PaintDefault: Boolean);  
+- OnDrawHint (Sender: TObject; AHintBitmap: TBitmap; var AHint: string; var PaintDefault: Boolean);  
   Occurs when the item needs to paint the hint, AHintBitmap represents the hint canvas, it can change the size, font, and background colors. AHint is the hint text to be painted, and PaintDefault indicates whether the control should continue with the default painting after the event handler exits. Set DefaultDraw to false to prevent the drawing of the item after the event handler exits. If DefaultDraw remains set to true, the item continues with the default painting process.  
   [More info on custom painting events](FAQ#how-to-custom-paint-a-control-or-toolbar-item)
 - OnDrawImage (Sender: TObject; ACanvas: TCanvas; const ItemInfo: TTBXItemInfo; const PaintStage: TSpTBXPaintStage; AImageList: TCustomImageList; var AImageIndex: integer; var ARect: TRect; var PaintDefault: Boolean);  
@@ -88,6 +88,7 @@ TSpTBXLabelItem inherits many properties, methods, and events from [TSpTBXItem](
 **Description**: TSpTBXSkinGroupItem is a group item that expands into multiple items which list all the available Skins and Delphi VCL Styles.  
 The list is expanded at runtime only.  
 TSpTBXSkinGroupItem can be placed inside a submenu item for better results.
+
 ![](https://silverpointdev.github.io/sptbxlib/images/themegroupitem.png)
 
 It adds the following methods, properties and events:
@@ -114,6 +115,7 @@ It adds the following methods, properties and events:
 **Hierarchy**: TTBCustomItem - TSpTBXCustomItem - TSpTBXTabItem
 
 **Description**: TSpTBXTabItem represents a tab on a tab based control, like [TSpTBXTabSet](Help-%5C-Components#tsptbxtabset) or [TSpTBXTabControl](Help-%5C-Components#tsptbxtabcontrol).
+
 ![](https://silverpointdev.github.io/sptbxlib/images/tabset.png)
 
 TSpTBXTabItem inherits many properties, methods, and events from [TSpTBXItem](#tsptbxitem); see its help topic for details on the properties, methods, and events not listed here.
@@ -189,7 +191,7 @@ It implements the following properties and events:
   Handle this event to respond to changes in the selection initiated by user. In addition, you can customize the cell selectivity by altering the AllowChange parameter.
 - OnDrawCellImage (Sender: TObject; ACanvas: TCanvas; ARect: TRect; ACol, ARow: Integer; Selected, HotTrack, Enabled: Boolean);  
   Occurs when the cell needs to be painted.
-- OnGetCellHint (Sender: TObject; ACol, ARow: Integer; var AHint: WideString);  
+- OnGetCellHint (Sender: TObject; ACol, ARow: Integer; var AHint: string);  
   In OnGetCellHint event handler, you can customize the hint string appearing next to each item in the palette. This event will be regularly fired by the tool palette while the mouse is moved from one cell to another.
 
 ### TSpTBXColorPalette
